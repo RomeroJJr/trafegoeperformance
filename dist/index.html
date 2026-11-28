@@ -121,7 +121,7 @@ section{position:relative}
 .aba[aria-pressed=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--vermelho)}
 .busca{display:flex;align-items:center;gap:10px;border:1px solid var(--fio-forte);border-radius:4px;padding:0 14px;margin-bottom:10px;height:46px;width:min(100%,280px)}
 .busca input{background:none;border:0;color:var(--texto);font:16px var(--sans);width:100%;outline:none}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
 .card{display:flex;flex-direction:column;background:linear-gradient(180deg,#141010,#0d0a0a);border:1px solid var(--fio);border-radius:12px;padding:12px;transition:opacity .3s,border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .card:hover{border-color:rgba(232,38,28,.5);transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.45),0 0 0 1px rgba(232,38,28,.15)}
 .card.novo{background:linear-gradient(180deg,#1c0d0b,#0d0a0a);border-color:rgba(232,38,28,.28)}
@@ -133,17 +133,24 @@ section{position:relative}
 .card:hover .thumb>div{transform:scale(1.035)}
 .etq{position:absolute;top:10px;left:10px;z-index:3;font:800 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;background:rgba(11,9,9,.8);padding:7px 9px;border-radius:4px}
 .etq.novo{background:var(--vermelho)}
-.card__info{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:18px 8px 0}
-.card__num{font:400 46px/.9 var(--cond);color:var(--vermelho-texto);grid-row:span 2}
-.card h3{margin:0;font:800 21px/1.15 var(--sans);letter-spacing:-.03em}
-.card p{margin:0;color:var(--texto-2);font-size:15px;line-height:1.45}
-.inclui{list-style:none;margin:16px 8px 0;padding:14px 0 0;border-top:1px solid var(--fio);display:grid;gap:9px;font-size:14.5px;line-height:1.35;color:var(--texto)}
+.card__info{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:20px 8px 0}
+.card__num{font:400 30px/1 var(--cond);color:var(--vermelho-texto);padding-top:2px}
+.card h3{margin:0 0 6px;font:800 21px/1.15 var(--sans);letter-spacing:-.03em}
+.card p{margin:0;color:var(--texto-2);font-size:15px;line-height:1.5}
+.inclui{margin:16px 8px 0;border-top:1px solid var(--fio)}
+.inclui summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;font:700 14px/1 var(--sans);color:var(--texto-2)}
+.inclui summary::-webkit-details-marker{display:none}
+.inclui summary::after{content:"+";width:24px;height:24px;border-radius:50%;border:1px solid var(--fio-forte);display:grid;place-items:center;font:500 16px/1 var(--sans);color:var(--texto)}
+.inclui[open] summary::after{content:"−";background:var(--vermelho);border-color:var(--vermelho)}
+.inclui summary:hover{color:var(--texto)}
+.inclui summary:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.inclui ul{list-style:none;margin:0;padding:2px 0 8px;display:grid;gap:9px;font-size:14.5px;line-height:1.35;color:var(--texto)}
 .inclui li{display:flex;gap:10px;align-items:flex-start}
 .inclui li::before{content:"";flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;background:rgba(232,38,28,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='%23ff4a3d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
-.card__pe{margin-top:auto;padding:18px 8px 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.card__pe .preco{font:700 11.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--texto-3)}
-.card__pe .preco b{display:block;color:var(--texto);font-size:15.5px;text-transform:none;letter-spacing:-.01em;margin-top:3px}
-.card__pe .acoes{display:flex;gap:8px;align-items:center}
+.card__pe{margin-top:auto;padding:14px 8px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card__pe .preco{font:700 14px/1.3 var(--sans);color:var(--texto)}
+.card__pe .acoes{display:flex;gap:8px;align-items:center;flex:1}
+.card__pe .acoes .btn{flex:1;justify-content:center}
 .btn-sm{min-height:44px;padding:0 16px;font-size:14.5px;gap:8px}
 .card__pe .anel{width:44px;height:44px}
 .vazio{display:none;padding:40px 0;color:var(--texto-2)}
@@ -411,6 +418,7 @@ html.monta [data-camada=titulo].on{animation:neon .7s ease}
 @keyframes neon{0%{opacity:0;text-shadow:0 0 0 transparent}30%{opacity:1;text-shadow:0 0 18px rgba(255,74,61,.9)}45%{opacity:.4}60%{opacity:1}100%{text-shadow:none}}
 .barra{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:58;display:none;align-items:center;gap:12px;background:rgba(22,18,18,.92);backdrop-filter:blur(10px);border:1px solid var(--fio-forte);border-radius:12px;padding:8px 10px 8px 14px;font:700 13px/1 var(--sans);white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 html.monta .barra,html.montada .barra{display:flex}
+.barra{transition:opacity .5s,transform .5s}.barra.sumiu{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
 .barra .avs{display:flex}.barra .avs i{width:16px;height:16px;border-radius:50%;border:2px solid #161212;margin-left:-5px}
 .barra .prog{width:70px;height:4px;background:var(--fio-forte);border-radius:2px;overflow:hidden}
 .barra .prog i{display:block;height:100%;width:0;background:var(--sel);transition:width .3s}
@@ -985,10 +993,10 @@ const cards = $('#cards');
 cards.innerHTML = servicos.map(s => `
   <article class="card sel${s.novo?' novo':''}" data-camada="bloco" data-tipo="${s.f}" data-busca="${s.t.toLowerCase()} ${s.k}">
     <div class="thumb"><span class="etq${s.novo?' novo':''}">${s.etq}</span><div>${mock[s.m]}</div></div>
-    <div class="card__info"><span class="card__num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p></div>
-    <ul class="inclui">${s.inc.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="card__info"><span class="card__num">${s.n}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></div>
+    <details class="inclui"><summary>O que está incluso</summary><ul>${s.inc.map(x => `<li>${x}</li>`).join('')}</ul></details>
     <div class="card__pe">
-      <span class="preco">Investimento<b>${precoTxt(s.id)}</b></span>
+      ${PRECOS[s.id] ? `<span class="preco">${precoTxt(s.id)}</span>` : ''}
       <span class="acoes"><a class="btn btn-sm" href="#orcamento-${s.id}"><span>Pedir orçamento</span><span>→</span></a><a class="anel" href="${WA + encodeURIComponent('Olá, Romero! Tenho uma dúvida sobre: ' + s.t)}" aria-label="Tirar dúvida sobre ${s.t} no WhatsApp"><svg width="20" height="20"><use href="#zap"/></svg></a></span>
     </div>
   </article>`).join('');
@@ -1306,7 +1314,7 @@ const secoes = $$('[data-montagem]');
 const estado = new Map();
 async function montaSecao(sec){
   const st = estado.get(sec); if(st.iniciada) return; st.iniciada = true;
-  const extra = +(sec.dataset.reforco || 0), teto = mobile ? 8 : 29;
+  const extra = +(sec.dataset.reforco || 0), teto = mobile ? 6 : 16;
   for(let i = 0; i < extra && agentes.length < teto; i++) novoAgente();
   const lista = $$('[data-camada]', sec).filter(el => !el.classList.contains('on'));
   const trabalhos = lista.slice();
@@ -1345,15 +1353,20 @@ function verificaFim(){
   }
 }
 function filaFinal(){
-  cancelAnimationFrame(loopRaf); const t0 = performance.now();
-  const f = t => {
-    const T = (t - t0) / 1000 * .45 * velocidade, W = innerWidth, H = innerHeight;
-    agentes.forEach((a, i) => { if(!a.livre) return; const k = T - i * .09;
-      const tx = W/2 + Math.sin(k) * W * .34, ty = H/2 + Math.sin(2*k) * H * .18 + Math.sin(k*.5) * 30;
-      const [dx, dy] = doc(tx, ty); a.x += (dx - a.x) * .08; a.y += (dy - a.y) * .08; pos(a); });
-    loopRaf = requestAnimationFrame(f);
+  cancelAnimationFrame(loopRaf);
+  let tentativas = 0;
+  const sair = () => {
+    const ocupados = agentes.some(a => !a.livre);
+    if(ocupados && tentativas++ < 20) return setTimeout(sair, 300);
+    agentes.forEach((a, i) => {
+      const W = innerWidth, vy = a.y - scrollY, vx = a.x - scrollX;
+      const [dx, dy] = doc(vx < W/2 ? -80 : W + 80, vy);
+      setTimeout(() => { a.el.style.opacity = 0; mover(a, dx, dy, 900).then(() => a.el.remove()); }, i * 35);
+    });
+    agentes = []; atualizaAvs();
+    setTimeout(() => $('#barra').classList.add('sumiu'), 3000);
   };
-  loopRaf = requestAnimationFrame(f);
+  sair();
 }
 
 const ioMonta = new IntersectionObserver(es => es.forEach(e => {
@@ -1373,7 +1386,7 @@ async function iniciar(){
   const intro = document.createElement('div'); intro.className = 'intro';
   intro.innerHTML = '<svg viewBox="0 0 40 40"><use href="#logo"/></svg>'; document.body.append(intro);
   barraTxt.textContent = 'Escaneando a página…'; barraProg.style.width = '0';
-  const n = mobile ? 8 : 18;
+  const n = mobile ? 6 : 12;
   for(let i = 0; i < n; i++) novoAgente();
   inicio = performance.now();
   const cx = innerWidth/2, cy = innerHeight/2;
@@ -1388,7 +1401,7 @@ async function iniciar(){
 /* barra */
 const vels = [1, 2, 4];
 $('#b-vel').addEventListener('click', e => { velocidade = vels[(vels.indexOf(velocidade) + 1) % 3]; e.currentTarget.textContent = velocidade + '×'; });
-$('#b-de-novo').addEventListener('click', () => { scrollTo({top:0, behavior:'instant'}); html.classList.add('monta'); html.classList.remove('montada'); iniciar(); });
+$('#b-de-novo').addEventListener('click', () => { $('#barra').classList.remove('sumiu'); scrollTo({top:0, behavior:'instant'}); html.classList.add('monta'); html.classList.remove('montada'); iniciar(); });
 $('#replay').addEventListener('click', () => $('#b-de-novo').click());
 let tourOn = false;
 $('#b-tour').addEventListener('click', async e => {
