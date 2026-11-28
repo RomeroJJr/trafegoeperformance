@@ -95,7 +95,8 @@ section{position:relative}
 .palavra{position:absolute;left:0;right:0;top:2%;text-align:center;font:400 clamp(84px,15.2vw,232px)/.86 var(--cond);text-transform:uppercase;
   background:linear-gradient(180deg,var(--titulo-topo),var(--titulo-pe));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;letter-spacing:-.005em;user-select:none}
 .retrato{position:absolute;left:50%;bottom:0;width:min(34vw,440px);aspect-ratio:9/11.4;transform:translateX(-50%);z-index:1}
-.retrato img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%);filter:drop-shadow(-10px 0 24px rgba(232,38,28,.3))}
+.retrato img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 97%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 55%,transparent 97%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+.retrato::before{content:"";position:absolute;left:12%;right:12%;top:8%;bottom:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,38,28,.42),rgba(232,38,28,.12) 60%,transparent);filter:blur(18px)}
 .hero__esq{position:relative;z-index:2;padding-bottom:36px;max-width:430px}
 .ola{font:600 clamp(34px,3.4vw,46px)/1 var(--mao);transform:rotate(-6deg);transform-origin:left;display:inline-block;color:var(--texto)}
 .nome{font:400 clamp(70px,8.4vw,128px)/.88 var(--cond);margin:6px 0 14px;text-transform:uppercase}
@@ -619,7 +620,7 @@ html.na-orc #enxame,html.na-orc .barra,html.na-orc .intro{display:none!important
   <div class="cena">
     <div class="palavra" data-camada="titulo" aria-hidden="true">Performance</div>
     <div class="retrato" data-camada="foto" data-ajusta="40,-30">
-      <img src="assets/romero.webp" width="720" height="914" alt="Romero Júnior, de óculos e camisa polo azul-marinho, com as mãos nos bolsos">
+      <img src="assets/romero.webp" width="720" height="875" alt="Romero Júnior, de óculos e blusa preta, com a mão no queixo">
     </div>
     <div class="chip c1" data-camada="bloco"><span class="ic" style="background:#1b5cff"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Zm13.5-3.5a6 6 0 0 1 0 9M19 5a9.5 9.5 0 0 1 0 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="on-dot"></span>Campanha no ar<small>Meta Ads · Google Ads</small></span></div>
     <div class="chip c2" data-camada="bloco"><span class="ic" style="background:#25d366"><svg width="18" height="18"><use href="#zap"/></svg></span><span>Novo contato<span class="digi"><i></i><i></i><i></i></span><small>respondido na hora</small></span></div>
